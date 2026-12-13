@@ -114,4 +114,4 @@ Standard hierarchii systemu plików w linuksie i innych systemach unix to FHS. J
 
   - "ls" : pokazywanie zawartości katalogów
     "ls -a" wyświetla również ukryte pliki
-    "ls -F" podaje typ pliku po każdej nazwie / katalog, * plik wykonywalny, I dla FIO, @ dla łącz
+    "ls -F" podaje typ pliku po każdej nazwie / katalog, * plik wykonywalny, "I"" dla FIO, @ dla łącz
