@@ -85,4 +85,4 @@
 - FIFO (first in first out): określa plik i algorytm wymiany danych między procesami, może wymieniać dane w jednym kierunku.
 - 1.4 Zarządanie plikami z linii poleceń
 - 1.4.1 wyświetlanie informacji:
-- "ls": pokazywanie zawartości katalogów "ls -a" wyświetla również ukryte pliki "ls -F" podaje typ pliku po każdej nazwie `/` katalog, * plik wykonywalny, I dla FIO, @ dla łącz
+- "ls": pokazywanie zawartości katalogów "ls -a" wyświetla również ukryte pliki "ls -F" podaje typ pliku po każdej nazwie `/` katalog, * plik wykonywalny, "I"" dla FIO, @ dla łącz
