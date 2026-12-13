@@ -10,13 +10,14 @@ SOURCE = ROOT / "susenotki.txt"
 DESTINATION = ROOT / "susenotki.md"
 
 DIRECTORY_LINE = re.compile(r"^(/[^:]+/)\s*:\s*(.*)$")
+DEFINITION_LINE = re.compile(r"^([^:]{1,60}?)\s*:\s*(.*)$")
 PATH = re.compile(r"(?<![\w`])/(?:[\w.-]+(?:/[\w.-]+)*/?)?")
 DOTFILE = re.compile(r"(?<![\w`])\.[A-Za-z0-9_-]+")
 BULLET = re.compile(r"^(?:- |– )(.*)$")
-SENTENCE_BOUNDARY = re.compile(r"(?<=[.!?])\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ])")
+QUOTED_COMMAND = re.compile(r'^"[^"]+"\s')
+NUMBERED_HEADING = re.compile(r"^(\d+(?:\.\d+)*\.?)\s+(.+?)\s*:?$")
 TITLE = "system plików"
 SECTION = "ważne katalogi w linuksie"
-NESTED_BULLET_INDENT = 8
 
 
 def markdown_paths(text: str) -> str:
@@ -27,11 +28,22 @@ def markdown_paths(text: str) -> str:
 
 
 def heading_name(line: str) -> str:
-    return re.sub(r"^-+\s*|\s*-+$", "", line.strip()).strip().rstrip(":").casefold()
+    return clean_heading(line).rstrip(":").casefold()
 
 
-def sentence_case(text: str) -> str:
-    return text[:1].upper() + text[1:]
+def clean_heading(line: str) -> str:
+    return re.sub(r"^-+\s*|\s*-+$", "", line.strip()).strip()
+
+
+def numbered_heading(line: str) -> tuple[int, str, str] | None:
+    match = NUMBERED_HEADING.match(clean_heading(line))
+    if not match:
+        return None
+
+    number = match.group(1)
+    title = match.group(2).rstrip(":").strip()
+    title = title[:1].upper() + title[1:]
+    return len(number.rstrip(".").split(".")), number, f"{number} {title}"
 
 
 def format_content(lines: list[str]) -> list[str]:
@@ -41,9 +53,7 @@ def format_content(lines: list[str]) -> list[str]:
 
     def flush_paragraph() -> None:
         if paragraph:
-            text = markdown_paths(" ".join(paragraph))
-            sentences = SENTENCE_BOUNDARY.split(text)
-            bullets.extend(f"- {sentence_case(sentence)}" for sentence in sentences)
+            blocks.append(markdown_paths(" ".join(paragraph)))
             paragraph.clear()
 
     def flush_bullets() -> None:
@@ -55,17 +65,11 @@ def format_content(lines: list[str]) -> list[str]:
         indentation = len(raw_line) - len(raw_line.lstrip())
         line = raw_line.strip()
         bullet = BULLET.match(line)
-        if bullet:
+        if bullets and indentation >= 4 and QUOTED_COMMAND.match(line):
+            bullets.append(f"  - {markdown_paths(line)}")
+        elif bullet:
             flush_paragraph()
-            nested = indentation >= NESTED_BULLET_INDENT or (
-                bool(bullets)
-                and (
-                    bullets[-1].startswith("  - ")
-                    or bullets[-1].rstrip().endswith(":")
-                )
-            )
-            prefix = "  " if nested else ""
-            bullets.append(f"{prefix}- {markdown_paths(bullet.group(1))}")
+            bullets.append(f"- {markdown_paths(bullet.group(1))}")
         elif bullets:
             bullets[-1] += f" {markdown_paths(line)}"
         else:
@@ -89,10 +93,21 @@ def generate_markdown(source: str) -> str:
     output = []
     introduction_started = False
     directory_section_started = False
+    current_section_number = ""
 
     for block in blocks:
         lines = [line.rstrip() for line in block.splitlines() if line.strip()]
         if not lines:
+            continue
+
+        numbered = numbered_heading(lines[0])
+        if numbered:
+            level, number, title = numbered
+            output.append(f"{'#' * min(level, 6)} {title}")
+            if level > 1:
+                directory_section_started = True
+            current_section_number = number.rstrip(".")
+            append_blocks(output, format_content(lines[1:]))
             continue
 
         name = heading_name(lines[0].strip())
@@ -112,6 +127,17 @@ def generate_markdown(source: str) -> str:
             append_blocks(
                 output,
                 format_content([directory.group(2), *lines[1:]]),
+            )
+            continue
+
+        definition = DEFINITION_LINE.match(lines[0].strip())
+        if current_section_number == "1.3" and definition:
+            label = definition.group(1).strip()
+            label = label[:1].upper() + label[1:]
+            output.append(f"### {label}")
+            append_blocks(
+                output,
+                format_content([definition.group(2), *lines[1:]]),
             )
             continue
 
