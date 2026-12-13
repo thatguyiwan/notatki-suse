@@ -1,14 +1,14 @@
------ 1. SYSTEM PLIKÓW--------
-
 ## Wprowadzenie
 
+- ----- 1.
+- SYSTEM PLIKÓW--------
 - Pliki w linuksie są case sensitive czyli plik a PLIK to dwa różne pliki.
 - Max 255 znaków, dozwolone są Ą Ę Ó Ś etc.
 - Rozszerzenia nie mają specjalnego znaczenia.
+- Linuks sprawdza jakim plikiem jest plik bazując na zawartości, nie rozszerzeniu pliku.
 - Standard hierarchii systemu plików w linuksie i innych systemach unix to FHS.
 - Jego początkiem jest katalog główny root `/`.
-
-1.1 Ważne katalogi w Linuksie:
+- 1.1 Ważne katalogi w Linuksie:
 
 ### `/bin/`
 
@@ -57,50 +57,32 @@
 ### `/root/`
 
 - Katalog domowy admina systemu, nie jest ulokowany w `/home/`
-Katalog domowy admina systemu, nie jest ulokowany w `/home/`
 
 ### `/srv/`
 
-pliki związane z usługami na serwerze, zawiera podkatalogi dla różnych usług sieciowych
+- Pliki związane z usługami na serwerze, zawiera podkatalogi dla różnych usług sieciowych
 
 ### `/boot/`
 
-pliki niezbędne do uruchomienia sytemu ora podtsawowe jądro sytemu bez plików zawiera informacje związane z master boot record
+- Pliki niezbędne do uruchomienia sytemu ora podtsawowe jądro sytemu bez plików zawiera informacje związane z master boot record
 
 ### `/proc/`
 
-katalog plików procesów przechowuje informacj eo nich i związane z sytemem nie zawiera rzeczywistych plików, nie zajmuje miejsca na dysku twardym.
-
-1.2 Adresowanie względne i bezwględne w linuksie
-
-- bezwględne zaczynająca się w katalogu / , pokazujemy polożenie obiektu niezależnie od umiejscowienia w systemie plików
-
+- Katalog plików procesów przechowuje informacj eo nich i związane z sytemem nie zawiera rzeczywistych plików, nie zajmuje miejsca na dysku twardym.
+- 1.2 Adresowanie względne i bezwględne w linuksie
+- bezwględne zaczynająca się w katalogu `/`, pokazujemy polożenie obiektu niezależnie od umiejscowienia w systemie plików
 - zaczynamy od swojego położenia w systemie plików i podajemy jak z tego miejsca trafić do docelowego obiektu
-
-Przykładowo: Znajdujemy się w `/home/iwan/` a chcemy dostać się do `/home/iwan/notki/susenotki.txt`
-
-ścieżka bezwzględna: cd `/home/iwan/notki/` ścieżka względna: cd notki/
-
-1.3 Typy plików w linuksie:
-
-Normalne : np. teksts, programy, obrazki itd,nie ma podziału na nazwę pliku i typ pliku
-
-Katalogi  : Katalogi zawierają dwa wpisy za pomocą których uzyskiwany jest hierarchiczny system plików.
-
+- Przykładowo: Znajdujemy się w `/home/iwan/` a chcemy dostać się do `/home/iwan/notki/susenotki.txt`
+- Ścieżka bezwzględna: cd `/home/iwan/notki/` ścieżka względna: cd notki/
+- 1.3 Typy plików w linuksie:
+- Normalne: np. teksts, programy, obrazki itd,nie ma podziału na nazwę pliku i typ pliku
+- Katalogi: Katalogi zawierają dwa wpisy za pomocą których uzyskiwany jest hierarchiczny system plików.
 - Jeden z wpisów (“.”) odnosi się do bieżącego katalogu.
-
 - Drugi (“..”) wskazuje na wyjście jeden poziom wyżej w hierarchii.
-
-Pliki urządzeń : każdy komponent jest reprezentowany jako plik urządzenia, reprezentują one łącza pomięfzy elementami sprzętu w jądzrze i aplikacjach, każdy program który chce uzyskać dostęp do sprzętu musi ten dostęp uzyskać przez odppwiedni plik urządzenia.
-
-Linki - łącza : odniesienia do plików ulokowanych gdzie indziej w systemie plików
-
-Gniazda : specjalny plik który umożliwia wymianę danych pomiędzy dwoma lokalnymi procesami
-
-FIFO (first in first out): określa plik i algorytm wymiany danych między procesami, może wymieniać dane w jednym kierunku.
-
-1.4 Zarządanie plikami z linii poleceń
-
-1.4.1 wyświetlanie informacji:
-
-- "ls" : pokazywanie zawartości katalogów "ls -a" wyświetla również ukryte pliki "ls -F" podaje typ pliku po każdej nazwie / katalog, * plik wykonywalny, I dla FIO, @ dla łącz
+- Pliki urządzeń: każdy komponent jest reprezentowany jako plik urządzenia, reprezentują one łącza pomięfzy elementami sprzętu w jądzrze i aplikacjach, każdy program który chce uzyskać dostęp do sprzętu musi ten dostęp uzyskać przez odppwiedni plik urządzenia.
+- Linki - łącza: odniesienia do plików ulokowanych gdzie indziej w systemie plików
+- Gniazda: specjalny plik który umożliwia wymianę danych pomiędzy dwoma lokalnymi procesami
+- FIFO (first in first out): określa plik i algorytm wymiany danych między procesami, może wymieniać dane w jednym kierunku.
+- 1.4 Zarządanie plikami z linii poleceń
+- 1.4.1 wyświetlanie informacji:
+- "ls": pokazywanie zawartości katalogów "ls -a" wyświetla również ukryte pliki "ls -F" podaje typ pliku po każdej nazwie `/` katalog, * plik wykonywalny, I dla FIO, @ dla łącz
