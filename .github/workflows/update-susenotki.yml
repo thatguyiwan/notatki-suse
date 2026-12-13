@@ -7,6 +7,7 @@ on:
     paths:
       - susenotki.txt
       - scripts/generate_susenotki.py
+      - tests/**
       - .github/workflows/update-susenotki.yml
   workflow_dispatch:
 
@@ -19,6 +20,9 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Test Markdown generator
+        run: python3 -B -m unittest discover -s tests -v
 
       - name: Generate Markdown
         run: python3 scripts/generate_susenotki.py
