@@ -52,4 +52,21 @@ Standard hierarchii systemu plików w linuksie i innych systemach unix to FHS. J
   powłoce bash
     
     /root/ : Katalog domowy admina systemu, nie jest ulokowany w /home/
-                                                      
+
+    /srv/  : pliki związane z usługami na serwerze, zawiera podkatalogi dla 
+  różnych usług sieciowych
+
+   /boot/  : pliki niezbędne do uruchomienia sytemu ora podtsawowe jądro sytemu bez plików
+  zawiera informacje związane z master boot record
+   
+   /proc/  : katalog plików procesów przechowuje informacj eo nich i związane z sytemem
+  nie zawiera rzeczywistych plików, nie zajmuje miejsca na dysku twardym.
+
+
+
+-- Adresowanie względne i bezwględne w linuksie
+    
+    - bezwględne zaczynająca się w katalogu / , pokazujemy polożenie obiektu niezależnie 
+      od umiejscowienia w systemie plików
+
+    -   
