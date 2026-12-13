@@ -1,4 +1,4 @@
-# System plików
+----- 1. SYSTEM PLIKÓW--------
 
 Pliki w linuksie są case sensitive czyli plik a PLIK to dwa różne pliki.
 
@@ -10,7 +10,7 @@ linuks sprawdza jakim plikiem jest plik bazując na zawartości, nie rozszerzeni
 
 Standard hierarchii systemu plików w linuksie i innych systemach unix to FHS. Jego początkiem jest katalog główny root / .
 
-## Ważne katalogi w Linuksie
+1.1 Ważne katalogi w Linuksie:
 
 ### `/bin/`
 
@@ -71,7 +71,7 @@ pliki niezbędne do uruchomienia sytemu ora podtsawowe jądro sytemu bez plików
 
 katalog plików procesów przechowuje informacj eo nich i związane z sytemem nie zawiera rzeczywistych plików, nie zajmuje miejsca na dysku twardym.
 
--- Adresowanie względne i bezwględne w linuksie
+1.2 Adresowanie względne i bezwględne w linuksie
 
 - bezwględne zaczynająca się w katalogu / , pokazujemy polożenie obiektu niezależnie od umiejscowienia w systemie plików
 
@@ -81,7 +81,7 @@ Przykładowo: Znajdujemy się w `/home/iwan/` a chcemy dostać się do `/home/iw
 
 ścieżka bezwzględna: cd `/home/iwan/notki/` ścieżka względna: cd notki/
 
-Typy plików w linuksie:
+1.3 Typy plików w linuksie:
 
 Normalne : np. teksts, programy, obrazki itd,nie ma podziału na nazwę pliku i typ pliku
 
@@ -91,4 +91,16 @@ Katalogi  : Katalogi zawierają dwa wpisy za pomocą których uzyskiwany jest hi
 
 - Drugi (“..”) wskazuje na wyjście jeden poziom wyżej w hierarchii.
 
-Pliki urządzeń: każdy komponent jest reprezentowany jako plik urządzenia, reprezentują one łącza pomięfzy elementami sprzętu w jądzrze i aplikacjach
+Pliki urządzeń : każdy komponent jest reprezentowany jako plik urządzenia, reprezentują one łącza pomięfzy elementami sprzętu w jądzrze i aplikacjach, każdy program który chce uzyskać dostęp do sprzętu musi ten dostęp uzyskać przez odppwiedni plik urządzenia.
+
+Linki - łącza : odniesienia do plików ulokowanych gdzie indziej w systemie plików
+
+Gniazda : specjalny plik który umożliwia wymianę danych pomiędzy dwoma lokalnymi procesami
+
+FIFO (first in first out): określa plik i algorytm wymiany danych między procesami, może wymieniać dane w jednym kierunku.
+
+1.4 Zarządanie plikami z linii poleceń
+
+1.4.1 wyświetlanie informacji:
+
+- "ls"" : pokazywanie zawartości katalogów "ls -a" wyświetla również ukryte pliki
