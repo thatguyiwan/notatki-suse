@@ -1,4 +1,4 @@
-# System plików
+----- 1. SYSTEM PLIKÓW--------
 
 ## Wprowadzenie
 
@@ -8,7 +8,7 @@
 - Standard hierarchii systemu plików w linuksie i innych systemach unix to FHS.
 - Jego początkiem jest katalog główny root `/`.
 
-## Ważne katalogi w Linuksie
+1.1 Ważne katalogi w Linuksie:
 
 ### `/bin/`
 
