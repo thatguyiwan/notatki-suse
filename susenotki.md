@@ -128,3 +128,17 @@ Polecenie ls
 Polecenie cd
 
 - "cd": przechodzenie między katalogami
+  - "cd test" przechodzi do test "cd `/etc` przechodzi do ścieżkia absolutnej `/etc`"
+  - "cd" przechodzi do katalogu docelowego
+  - "cd.." zmiana o katalog wyżej
+  - "cd..`/..`" zmiana o dwa poziomy niżej
+  - "cd - " przechodzi do ostatniego podanego katalogu
+
+Polecenie pwd
+
+- "pwd": wyświetla aktualną ścieżkia
+  - "pwd -P" wyświetla bez lączy symbolicznych
+
+### 1.4.2 Tworzenie i podgląd plików
+
+Polecenie touch
