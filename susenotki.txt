@@ -40,6 +40,16 @@ Standard hierarchii systemu plików w linuksie i innych systemach unix to FHS. J
 
     /tmp/  :  pliki tymczasowe niezbędne dla niektórych programów.
     
-    /var/  :  katalog zmiennych, zawiera podkatalogi składujące dynamiczne pliki np bufory dzienniki itd
-
+    /var/  :  katalog zmiennych, zawiera podkatalogi składujące dynamiczne 
+  pliki np bufory dzienniki itd
+    
+    /home/ : zawiera podkatalogi będące katalogami domowymi użytkowników,
+  posiada pliki personalne użytkownika oraz pliki 
+  konfiguracyjne do środowiska użytkownika np:
+  – .profile prywatne skrypty logowania dla użytkownika
+  – .bashrc pliki konfiguracyjne powłoki bash
+  – .bash_history lista poleceń wykonywanych wcześniej w
+  powłoce bash
+    
+    /root/ : Katalog domowy admina systemu, nie jest ulokowany w /home/
                                                       
