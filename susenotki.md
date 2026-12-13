@@ -115,6 +115,16 @@ określa plik i algorytm wymiany danych między procesami, może wymieniać dane
 
 ### 1.4.1 Wyświetlanie informacji
 
+Polecenie ls
+
 - "ls": pokazywanie zawartości katalogów
   - "ls -a" wyświetla również ukryte pliki
   - "ls -F" podaje typ pliku po każdej nazwie `/` katalog, * plik wykonywalny, "I"" dla FIO, @ dla łącz
+  - "ls -l" długa szczegółowa lista wytszkich plików, pozowlenia rozmiard itd
+  - "ls -t" posortowane zgodnie z datą modyfikacji
+  - "ls -r" pokazuje podkatalogi
+  - "ls -u" sortuje zgodnie z datą dostępu
+
+Polecenie cd
+
+- "cd": przechodzenie między katalogami
