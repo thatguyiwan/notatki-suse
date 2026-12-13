@@ -6,7 +6,10 @@ Max 255 znaków, dozwolone są Ą Ę Ó Ś etc.
 
 Rozszerzenia nie mają specjalnego znaczenia.
 
+linuks sprawdza jakim plikiem jest plik bazując na zawartości, nie rozszerzeniu pliku.
+
 Standard hierarchii systemu plików w linuksie i innych systemach unix to FHS. Jego początkiem jest katalog główny root / .
+
 
   Ważne katalogi w Linuksie:
 
@@ -69,4 +72,29 @@ Standard hierarchii systemu plików w linuksie i innych systemach unix to FHS. J
     - bezwględne zaczynająca się w katalogu / , pokazujemy polożenie obiektu niezależnie 
       od umiejscowienia w systemie plików
 
-    -   
+    - zaczynamy od swojego położenia w systemie plików i podajemy jak z tego miejsca trafić do docelowego
+      obiektu
+
+  Przykładowo:
+    Znajdujemy się w /home/iwan/ a chcemy dostać się do /home/iwan/notki/susenotki.txt
+
+    ścieżka bezwzględna: cd /home/iwan/notki/
+    ścieżka względna: cd notki/
+
+
+
+Typy plików w linuksie:
+
+  Normalne : np. teksts, programy, obrazki itd,nie ma podziału na nazwę pliku i typ pliku
+
+  Katalogi  : Katalogi zawierają dwa wpisy za pomocą których
+    uzyskiwany jest hierarchiczny system plików.
+    
+    – Jeden z wpisów (“.”) odnosi się do bieżącego
+      katalogu.
+
+    – Drugi (“..”) wskazuje na wyjście jeden poziom
+      wyżej w hierarchii.
+
+  Pliki urządzeń: każdy komponent jest reprezentowany jako plik urządzenia, reprezentują one łącza pomięfzy
+   elementami sprzętu w jądzrze i aplikacjach
