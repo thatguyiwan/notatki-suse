@@ -313,7 +313,7 @@ Uwaga: utworzone z lini poleceń aliasy stają się nieaktualne po wylogowaniu, 
 
 ## 2.3 Symoble wieloznaczne
 
-- * zastępuje dowolny znak lub ich ciąg
+- "*" zastępuje dowolny znak lub ich ciąg
 - ? zastępuje dowolny znak
 - [...], które zastępuje dowolny znak występujący pomiędzy nawisami
 - [0-9] każdy znak od 0 do 9
