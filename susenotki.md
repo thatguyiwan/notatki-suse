@@ -243,6 +243,12 @@ Przykładowe powłoki:
 - `/bin/tcsh` - Jest to bardziej rozbudowana wersja powłoki C Shell
 - `/bin/ksh` - Jest to jedna z najpopularniejszych powłok UNIX-owych, ale nie jest ona zwykle używana w systemach linuxowych
 
+Przydatne polecenia:
+
+- "echo $SHELL" pokazuje nazwę powłoki której się używa
+- "su" przelogowyuje na root
+- "su użytkownik" przelogowuje na wybranego użytkownika, wychodzi się "exit"
+
 Rodzaje powłok
 
 - Login shell: powłoka która pozwala logować się do systemu
@@ -287,8 +293,36 @@ Zmienne służą do określania konfiguracji powłoki i są one dostępne dla ws
 
 ### 2.2.1 Przydatne zmienne
 
-HISTFILE - określa nazwę pliku historii HISTSIZE - rozmiar historii EDITOR - domyślny edytor PATH - ścieżka przeszukiwania PS1 - znak zachety pierwszego poziomu, [patrz: znak zachęty] PS2 - znak zachety drugiego poziomu, [patrz: znak zachęty] PWD - określa nazwę bieżącego katalogu, HOSTNAME - nazwa komputera, MAIL - ścieżka gdzie przychodzą dla nas listy
+- HISTFILE - określa nazwę pliku historii
+- HISTSIZE - rozmiar historii
+- EDITOR - domyślny edytor
+- PATH - ścieżka przeszukiwania
+- PS1 - znak zachety pierwszego poziomu, [patrz: znak zachęty]
+- PS2 - znak zachety drugiego poziomu, [patrz: znak zachęty]
+- PWD - określa nazwę bieżącego katalogu,
+- HOSTNAME - nazwa komputera,
+- MAIL - ścieżka gdzie przychodzą dla nas listy
 
 ### 2.2.2 Aliasy
 
 "alias nazwa_aliasu="komenda opcje" - tworzy alias dla wybranego polecenia Przykładowo: alias fetch="hyfetch" alias fajnakomenda="sudo rm -rf `/`*"
+
+Uwaga: utworzone z lini poleceń aliasy stają się nieaktualne po wylogowaniu, aby były permanentne należy dopisać je do jednego z plików konfiguracyjnych np. `.bashrc`
+
+"unalias nazwa_aliasu" usuwa dany alias
+
+## 2.3 Symoble wieloznaczne
+
+- * zastępuje dowolny znak lub ich ciąg
+- ? zastępuje dowolny znak
+- [...], które zastępuje dowolny znak występujący pomiędzy nawisami
+- [0-9] każdy znak od 0 do 9
+- [a-e k-s] znaki z zakresu a-e i k-s
+
+## 2.4 Uruchamianie skryptów i programów
+
+- ".`/skrypt.sh`" uruchamia skyrpt.sh
+
+Uruchamianie programów w tle
+
+- "program &" -"jobs" programy uruchomione w tle
