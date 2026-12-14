@@ -212,4 +212,81 @@ Polecenie mkdir
     "mkdir nazwa_katalogu" tworzy katalog o podanej nazwie
     "-p" pozwala tworzyć całą ścieżkę np. "mkdir -p notatki/egzamin"
 
-Polecenie rm    
+Polecenie rmdir
+
+  - "rmdir" usuwa puste katalogi
+    "rmdir nazwa_katalogu" usuwa podany pusty katalog
+
+Polecenie rm 
+
+  - "rm" usuwa pliki 
+    "rm nazwa_pliku" usuwa podany plik
+    "rm -i nazwa_pliku" pyta przed usunieciem
+    "-r" umożliwia usunięcie całych katalogów z zawartości
+    "-f" nie pyta o potwierdzenie gdy pliki są tylko do odczytu
+
+    Autor poleca sudo rm -rf /* :3
+
+ 1.4.4 Linki
+
+Polecenie ln 
+
+  - "ln" tworzy odnośniki do plików
+
+
+2. PRACA Z POWŁOKĄ
+
+2.1 podstawy powłok
+
+ Powłoka jest to program pośredniczący między jądrem systemu a użytkownikiem
+
+ Przykładowe powłoki:
+
+- bin/sh - jest to przodek wszystkich innych powłok systemów
+UNIX-owych, ale brakuje jej wielu przydatnych możliwości
+- /bin/bash - domyślna powłoka systemów linuxowych
+- /bin/csh - składnia i konstrukcje używane w tej powłoce są bardzo
+podobne do znanych z języka C
+- /bin/tcsh - Jest to bardziej rozbudowana wersja powłoki C Shell
+- /bin/ksh - Jest to jedna z najpopularniejszych powłok UNIX-owych,
+ale nie jest ona zwykle używana w systemach linuxowych
+ 
+Rodzaje powłok
+ 
+- Login shell : powłoka która pozwala logować się do systemu
+- No-login shell
+  - interactive shell (wejście wyjście przypisane do terminala)
+  - Non-interactive shell (skrypty)
+
+Pliki uruchomieniowe
+
+Plik .bash_profile
+ - zawsze czytany po wczytaniu /etc/profile gdy logujemy się w trybie tekstowym
+ - własną kofigurację powinno umieszczać się w .bashrc w katalogu domowym a  w .bash_profile odwołanie do niego wtedy
+   gdy odczytywany jest .bash_profile to zostaje odczytany .bashrc
+
+Inne pliki: 
+
+Plik .bash_logout
+– Ten plik spełnia rolę przeciwną do pliku .bash_profile. Polecenia
+w nim zawarte są wykonywane gdy wylogowujemy się z konta.
+
+Plik .bashrc
+– Ten plik jest czytany gdy uruchamiamy terminal w środowisku
+graficznym. Nie jest wtedy czytany plik .bash_profile i dla tego
+lepiej w .bashrc umieścić konfigurację.
+– Jest możliwa zmiana domyślnych ustawień systemowych z
+pliku /etc/profile takich jak: znak zachęty, ścieżki poleceń,
+zmienne środowiskowe. Można też dodać własne aliasy.
+
+Plik .profile
+– Większość aliasów dobrze jest umieścić w .bashrc, ale są aliasy
+które przydają się w MindnightCommander
+
+Klawisze w powłoce
+ - góra : poprzednia komenda
+ - doł  : nastepna komenda z historii
+ - lewo : litera wstecz
+ - prawo: litear naprzód
+ - TAB  : dokończenie automatycznie nazwy pliku  
+ - CTRL+R : wyszukanie w historii pasującego polecenia
