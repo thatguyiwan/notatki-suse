@@ -280,3 +280,15 @@ Klawisze w powłoce
 - prawo: litear naprzód
 - TAB: dokończenie automatycznie nazwy pliku
 - CTRL+R: wyszukanie w historii pasującego polecenia
+
+## 2.2 Zmienne i aliasy
+
+Zmienne służą do określania konfiguracji powłoki i są one dostępne dla wszystkich procesów potomnych a Aliasy są to skróty, które przyspieszają naszą pracę z powłoką
+
+### 2.2.1 Przydatne zmienne
+
+HISTFILE - określa nazwę pliku historii HISTSIZE - rozmiar historii EDITOR - domyślny edytor PATH - ścieżka przeszukiwania PS1 - znak zachety pierwszego poziomu, [patrz: znak zachęty] PS2 - znak zachety drugiego poziomu, [patrz: znak zachęty] PWD - określa nazwę bieżącego katalogu, HOSTNAME - nazwa komputera, MAIL - ścieżka gdzie przychodzą dla nas listy
+
+### 2.2.2 Aliasy
+
+"alias nazwa_aliasu="komenda opcje" - tworzy alias dla wybranego polecenia Przykładowo: alias fetch="hyfetch" alias fajnakomenda="sudo rm -rf `/`*"
