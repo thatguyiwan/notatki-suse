@@ -142,3 +142,70 @@ Polecenie pwd
 ### 1.4.2 Tworzenie i podgląd plików
 
 Polecenie touch
+
+- "touch": tworzy pliki
+  - "touch plik1" tworzy plik o nazwie plik1
+  - "touch -a" zmienia czas ostatniego odczytu dokukmentu
+  - "touch -m" zmienia czas ostatniej modyfikacji
+  - "touch -r plik1" ustawia znacznik czasu pliku zamiast czasu bieżącego
+  - "touch -t time" ustawia dowolny czas
+- format: [[CC]YY]MMDDhhmm.[ss]
+- [[Wiek]Rok] miesiąc dzień godzina minuty [sekundy],
+- po dwie cyfry w każdym przypadkju
+
+Polecenie cat
+
+- "cat plik1": wyświetla zawartość plik1
+  - "cat > plik1" tworzy plik1, edycję kończy się CTRl+D
+  - "cat >> plik1" dopisuje informacje do plik1
+
+Polecenie less
+
+- "less plik1": wyświetla plik1 strona po stronie Skróty klawiszowe podczas przeglądania zawartości pliku:
+- spacja Przesuniecie jeden ekran w dół
+- b Przesunięcie jeden ekran w górę
+- Strzałka w dół Przesuniecie jedną linijkę w dół
+- Strzałka w górę Przesuniecie jedną linijkę w górę
+- `/wzorzec` Szukanie wybranego wzorca w przód od bieżącej pozycji kursora
+- ?wzorzec Szukanie wzorca w tył od bieżącej pozycji kursora
+- n Przejście do następnego znalezionego słowa
+- N Przejście do poprzedniego znalezionego słowa
+- q Wyjście z polecenia
+
+Polecenia head i tail
+
+- "head": pokazuje pierwsze 10 linijek pliku
+  - "tail": pokazuje 10 ostatnich linijek pliku "head plik1", "tail plik1" head pokazuje pierwsze 10 linijek plik1 a tail 10 ostatnich
+  - "head -n liczba plik1" wyświetla podaną liczbę pierwszych linijek z plik1
+  - "tail -n liczba plik1" wyświetla podaną liczbę ostatnich linijek z plik1
+  - "tail -f plik1" wyświetla uaktualniany widok ostatnich lininijek pliku, aby je zakończyc CTRL+C
+
+### 1.4.3 Paraca z plikami i katalogami
+
+Polecenie mv
+
+- "mv" przenosi pliki
+  - "mv nazwapliku miejsce" przenosi podany plik do podanego miejsca
+  - "mv *`.txt` `/tmp`" przenosi wszytskie pliki z rozszerzeniem txt do `/tmp`
+  - "mv plik1 nowy_plik1" zmienia nazwę plik1 na nowy_plik1
+  - "-i" zadaje pytanie przed zmianą nazwy lub przeniesieniem
+  - "-u" przenosi tylko gdy w miejscu przeznaczenia dany plik nie istenieje
+
+Polecenie cp
+
+- "cp" kopiuje pliki i katalogi
+  - "cp plik miejsce_docelowe" kopiuje dany plik do wybranego miejsca docelowego
+  - "-i" aby potwierdzić przed kopiowaniem
+  - "-r" kopiuje folder razem z plikami i podfolderami
+  - "-a,-archive" działa jak -R ale linki, uprawnienia, właściciele i znaczniki czasu nie ulegają zmianie
+  - "-l,-link" łączy pliki zamiast je skopiować
+  - "-s" tworzy lącze symboliczne zamiast kopiować
+  - "-u" kopiuje tylko jełsi plik żródłowy jest nowszy lub docelowy lub go nie ma aby skopiować tylko zawartość katalogu a nie cały katalog docelowy katalog musi istnieć
+
+Polecenie mkdir
+
+- "mkdir" tworzy katalogi
+  - "mkdir nazwa_katalogu" tworzy katalog o podanej nazwie
+  - "-p" pozwala tworzyć całą ścieżkę np. "mkdir -p notatki/egzamin"
+
+Polecenie rm
