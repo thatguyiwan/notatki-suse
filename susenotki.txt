@@ -346,4 +346,4 @@ Klawisze w powłoce
  Uruchamianie programów w tle 
 
  - "program &"
-  -"jobs" programy uruchomione w tle
+ -"jobs" programy uruchomione w tle
