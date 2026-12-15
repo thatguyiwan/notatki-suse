@@ -307,7 +307,13 @@ Polecenie env wypisuje zmienne
 
 ### 2.2.2 Aliasy
 
-"alias nazwa_aliasu="komenda opcje" - tworzy alias dla wybranego polecenia Przykładowo: alias fetch="hyfetch" alias fajnakomenda="sudo rm -rf `/`*"
+"alias nazwa_aliasu="komenda opcje" - tworzy alias dla wybranego polecenia
+
+Przykładowo:
+
+alias fetch="hyfetch"
+
+alias fajnakomenda="sudo rm -rf `/`*"
 
 Uwaga: utworzone z lini poleceń aliasy stają się nieaktualne po wylogowaniu, aby były permanentne należy dopisać je do jednego z plików konfiguracyjnych np. `.bashrc`
 
@@ -453,3 +459,39 @@ Przeszukuje wszytskie ścieżki podane w zmiennej PATH dla danego polecenia i ja
 Składnia: which opcje program
 
 Można szukać kilku komend naraz a opcja -a wyświetla wszytskie pasujące plikia nie tylko pierwszy pasujący
+
+## 3.4 Polecenie type
+
+Określa rodzaj wywołanego polecenia:
+
+-wbudowane polecenie powłoki (w kodzie źródłowym powłoki),
+
+- polecenie zewnętrzne (wywołane przez powłokę),
+- alias innego polecenia,
+- funkcja
+
+Opcja -a wyświetla wszystkie instancje polecenia w systemie plików
+
+# 4. Przeszukiwanie zawartości plików
+
+## 4.1 Wyrażenia regularnye
+
+Ich celem jest stworzenie wzorców podawanych jako argumenty poleceń
+
+## 4.2 Polecenia grep oraz grep
+
+Składnia: grep szukany_wzorzec nazwa_pliku
+
+Polecenie to przeszukuje wskazany plik szukając tekstu pasującego do wzorca i wyświetla wierze zawierające ten wzorzec
+
+Można podawać wiele plików do przeszukania, jest kilka opcji kontrolowania wyjścia i formatu polecenia
+
+Można podawać wzorce do wyszukania w formie wyrażeń regularnych ale aby szukać w oparciu o bardziej złożóne wzorce należy użyć egrep lub grep -E
+
+Opcje grep:
+
+- "-i" ignoruje wielkość liter
+- "-l" wyświetla tylko nazwy plików zawierających dane wyrażenie bez wypisywania tego wyrażenia
+- "-r" przeszukuje całe drzewa katalogów
+- "-v" pokazuje wszytskie wierze plików bez poszukiwanego ciągu znaków
+- "-n" pokazuje numery wierszy w wejście
