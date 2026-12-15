@@ -472,3 +472,20 @@ da efekt odwrotny i wykonają się wszystkie programy do napotkania błędu.
     Locate nie jest defaultowo zainstalowane, trzeba zainstalować pakiet findutils-locate
 
 3.3 Polecenie whereis
+
+  Polecenie whereis służy do szukania plików programów poleceń w systemie plików. 
+    whereis zwraca pliki binarne przy użyciu -b, strony podręcznika przy -m, lub pliki z kodem źródłowym szukanego polecenia gdy użyje sie -s.
+
+    Składnia: whereis opcja polecenie
+
+    Przykład: "whereis -b cat" zwraca "cat: /usr/bin/cat" 
+    
+ 3.4 Polecenie which
+
+  Przeszukuje wszytskie ścieżki podane w zmiennej PATH dla danego polecenia i jako wynik zwraca pełną ścieżkę do pierwszego wystąpienia szukanego pliku
+
+  Składnia: which opcje program
+
+  Można szukać kilku komend naraz a opcja -a wyświetla wszytskie pasujące plikia nie tylko pierwszy pasujący
+
+   
