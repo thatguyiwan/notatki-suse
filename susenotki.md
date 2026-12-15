@@ -372,11 +372,33 @@ Przykłady:
 
 Lista to sekwencja jednego lub więcej potoków lub programów rozdzielonych; & && lub || opcjonalnie zakończonymi znakami; & lub < nowa linia newline >
 
-- & oznacza wykonanie w tle wybranego programu z listy i powrót z kodem 0 gdy program uda się uruchomić oraz wykonanie następnego programu
-- program_1 & program_2 & program_3 &
-- ; powoduje sekwencyjne wykonywanie komend z oczekiwaniem na wynik każdego programu;
-- program_1; program_2; program_3
-- && (AND) powoduje wyonanie drugiego programu pod warunkiem że pierwszy zwrócił 0
-- program_1 && program_2
-- || (OR) natychmiast wykonuje program 2 tylko jeśli program 1 zakończy się błędem
-- program_1 || program_2
+- & oznacza wykonanie w tle wybranego programu z listy i powrót z kodem 0 gdy program uda się uruchomić oraz wykonanie następnego programu program_1 & program_2 & program_3 &
+- ; powoduje sekwencyjne wykonywanie komend z oczekiwaniem na wynik każdego programu; program_1; program_2; program_3
+- && (AND) powoduje wyonanie drugiego programu pod warunkiem że pierwszy zwrócił 0 program_1 && program_2
+- || (OR) natychmiast wykonuje program 2 tylko jeśli program 1 zakończy się błędem program_1 || program_2
+
+Należy zaznaczyć że ewaluacja listy || zatrzymuje się przy pierwszym trafieniu. Wykonanie listy: program_1 || program_2 || program_3 || program_4 spowoduje wykonanie co najwyżej jednego programu – pierwszego, który się uda wykonać bezbłędnie.
+
+Natomiast wykonanie: program_1 && program_2 && program_3 && program_4 da efekt odwrotny i wykonają się wszystkie programy do napotkania błędu.
+
+## 2.8 Polecenia złożone
+
+- psj -j pokauzje indentyfikatory grup procesów
+
+### 2.8.1 Grupowanie procesów
+
+Wykonujemy je za pomocą {} np. { program_1; program_2; program_3; } Aby z takiej grupy stworzyć zadanie działające w tle dodajemy na końcu znak & Aby zadania były wykonywane współbieżnie mozna wykonać { program_1 & program_2 & program_3 & } &
+
+Współbieżność można osiągnąć pomiędzy listami, grupując je w osobne zadania:
+
+-  { program_1; program_2; } & { program_3; program_4; } &
+
+W stosunku do zadań można też używać && i || z poprzedniego podtematu
+
+### 2.8.2 Rozwinięcie poleceń
+
+Zamiast powtarzać polecenia różniące się małym fragmentem można wykonać rozwinięcię
+
+Przykładowo;
+
+Chcąc utworzyć cztery katalogi a, b,c i d można użyćpolecenia mkdir a; mkdir b; mkdir c; mkdir d Zauważmy że fragment tej listy powtarza się
