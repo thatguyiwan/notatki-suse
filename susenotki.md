@@ -411,11 +411,13 @@ Chcąc utworzyć cztery katalogi a, b,c i d można użyćpolecenia mkdir a; mkdi
 
 # 3. Wyszukiwanie plików
 
-Polecenie find "find ścieżka kryterium akcja"
+## 3.1 Polecenie find
+
+"find ścieżka kryterium akcja"
 
 - ścieżka definiuje część systemu plików do przszukania, jeśli nic nie jest podane bieżący katalog i jego podkatalogi są przyjmowane
 - kryterium definiuje cechy które mają mieć wyszukiwane plików
-- akcja określa przeznaczenie polecenia, np --print,albo --exec który wywołuje inne polecenia
+- akcja określa przeznaczenie polecenia, np -print,albo -exec który wywołuje inne polecenia
 
 Opcje polecenia find:
 
@@ -427,3 +429,13 @@ Opcje polecenia find:
 - -type typ_pliku wyszukuje pliki o podanym typie.Możliwe wartości argumentu typ_pliku, to: d → katalog; f → plik; l → dowiązanie symboliczne
 - -uid nume rPolecenie which wyszukuje pliki należące do użytkownika o identyfikatorze UID.
 - -user nazwa wyszukuje pliki należące do określonego użytkownika.
+
+Przykład find: find -name „naz*” -type f -print
+
+## 3.2 Polecenie locate
+
+Odpowiada poleceniu find -name
+
+Locate nie jest defaultowo zainstalowane, trzeba zainstalować pakiet findutils-locate
+
+## 3.3 Polecenie whereis
