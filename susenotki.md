@@ -389,7 +389,11 @@ Natomiast wykonanie: program_1 && program_2 && program_3 && program_4 da efekt o
 
 ### 2.8.1 Grupowanie procesów
 
-Wykonujemy je za pomocą {} np. { program_1; program_2; program_3; } Aby z takiej grupy stworzyć zadanie działające w tle dodajemy na końcu znak & Aby zadania były wykonywane współbieżnie mozna wykonać { program_1 & program_2 & program_3 & } &
+Wykonujemy je za pomocą {} np. { program_1; program_2; program_3; }
+
+Aby z takiej grupy stworzyć zadanie działające w tle dodajemy na końcu znak &
+
+Aby zadania były wykonywane współbieżnie mozna wykonać { program_1 & program_2 & program_3 & } &
 
 Współbieżność można osiągnąć pomiędzy listami, grupując je w osobne zadania:
 
@@ -407,9 +411,8 @@ Chcąc utworzyć cztery katalogi a, b,c i d można użyćpolecenia mkdir a; mkdi
 
 # 3. Wyszukiwanie plików
 
-Polecenie find
+Polecenie find "find ścieżka kryterium akcja"
 
-- "find ścieżka kryterium akcja"
 - ścieżka definiuje część systemu plików do przszukania, jeśli nic nie jest podane bieżący katalog i jego podkatalogi są przyjmowane
 - kryterium definiuje cechy które mają mieć wyszukiwane plików
 - akcja określa przeznaczenie polecenia, np --print,albo --exec który wywołuje inne polecenia
