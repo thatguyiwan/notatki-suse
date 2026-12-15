@@ -2,6 +2,7 @@
 """Generate a readable Markdown version of susenotki.txt."""
 
 from pathlib import Path
+import html
 import re
 
 
@@ -42,13 +43,7 @@ def clean_heading(line: str) -> str:
 
 
 def inline_code(text: str) -> str:
-    longest_backtick_run = max(
-        (len(run) for run in re.findall(r"`+", text)),
-        default=0,
-    )
-    delimiter = "`" * (longest_backtick_run + 1)
-    padding = " " if text.startswith("`") or text.endswith("`") else ""
-    return f"{delimiter}{padding}{text}{padding}{delimiter}"
+    return f"<code>{html.escape(text, quote=False)}</code>"
 
 
 def normalize_command_spacing(command: str) -> str:

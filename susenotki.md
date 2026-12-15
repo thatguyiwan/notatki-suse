@@ -508,6 +508,18 @@ Opcje grep:
 
 Przykłady:
 
+- <code>grep 'error' app.log</code> — wiersze zawierające "error"
+- <code>grep '^ERROR' app.log</code> — wiersze zaczynające się od "ERROR"
+- <code>grep ';$' kod.c</code> — wiersze kończące się średnikiem
+- <code>grep '\.log$' lista.txt</code> — dosłowne "`.log`" na końcu wiersza
+- <code>grep 'a[0-9]b' dane.txt</code> — "a", jedna cyfra 0-9 i "b"
+- <code>grep '[^0-9]' dane.txt</code> — wiersze zawierające znak inny niż cyfra
+- <code>grep -E 'ERROR|WARN|FATAL' app.log</code> — pasuje którekolwiek z trzech słów
+- <code>egrep 'ERROR|WARN|FATAL' app.log</code> — to samo co grep -E (historyczny alias)
+- <code>grep -E 'colou?r' slowa.txt</code> — "color" albo "colour" (? dotyczy "u")
+- <code>grep -E 'error+' app.log</code> — "error", "errorr", "errorrr"...
+- <code>grep -E '(GET|POST) /api/' access.log</code> — grupuje metody GET/POST przed " `/api/`"
+- <code>grep -E '[0-9]{4}-[0-9]{2}-[0-9]{2}' daty.txt</code> — data w formacie RRRR-MM-DD
 - `grep 'error' app.log` — wiersze zawierające "error"
 - `grep '^ERROR' app.log` — wiersze zaczynające się od "ERROR"
 - `grep ';$' kod.c` — wiersze kończące się średnikiem
