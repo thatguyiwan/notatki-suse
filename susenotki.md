@@ -313,7 +313,7 @@ Uwaga: utworzone z lini poleceń aliasy stają się nieaktualne po wylogowaniu, 
 
 ## 2.3 Symoble wieloznaczne
 
-- * zastępuje dowolny znak lub ich ciąg
+- "*" zastępuje dowolny znak lub ich ciąg
 - ? zastępuje dowolny znak
 - [...], które zastępuje dowolny znak występujący pomiędzy nawisami
 - [0-9] każdy znak od 0 do 9
@@ -325,7 +325,8 @@ Uwaga: utworzone z lini poleceń aliasy stają się nieaktualne po wylogowaniu, 
 
 Uruchamianie programów w tle
 
-- "program &" -"jobs" programy uruchomione w tle
+- "program &"
+- "jobs" programy uruchomione w tle
 
 ## 2.5 Strumienie
 
@@ -354,3 +355,19 @@ program &> plik
 - dołącza strumień błędów do wyjścia
 
 ## 2.6 Potoki
+
+Jest to sekwencja jednej lub więcej komend rozdzielonych znakiem |
+
+program_1 | program_2 | program_3
+
+Powłoka wykonuje polecenia od lewej do prawej, wyjście programu 1 podpinane jest do wejścia programu 2 i tak dalej...
+
+Przykłady:
+
+- Polecenie1 | polecenie2 wyjście z 1 polecenia jest wejściem do 2
+- Polecenie1 && polecenie2 polecenie 2 wykonywane jest tylko gdy polecenie 1 wykonane jest bez błędów
+- Polecenie1 || polecenie 2 polecenie 2 wykonywane jest tylko gdy polecenie 1 zakończy się niepowodzeniem
+
+## 2.7 Listy
+
+Lista to sekwencja jednego lub więcej potokówlub programówrozdzielonych: & && lub || opcjonalnie zakończonymiznakami; & lub < nowa linia newline >
