@@ -484,7 +484,7 @@ Podstastawowe znaki specjalne:
 - "$" dopasowuje poprzedzający operator łańcuch do końca wiersza; w ogólności ów łańcuch może być wyrażeniem regularnym
 - "^" dopasowuje poprzedzający operator łańcuch do początku wiersza
 - "*" dopasowuje zero lub więcej wystąpień poprzedzającego operatora pojedynczego znaku.
-- "\" backslash maskuje znak specjalny. Użycie "\" bezpośrednio po znaku specjalnym powoduje, że ten znak specjalny, reprezentuje tylko siebie i nie będzie interpretowany w sposób szczególny. Odwrotny ukośnik użyty po zwykłym znaku reprezentuje sam siebie i nic w tym przypadku nie maskuje.
+- ""\"" backslash maskuje znak specjalny. Użycie ""\"" bezpośrednio po znaku specjalnym powoduje, że ten znak specjalny, reprezentuje tylko siebie i nie będzie interpretowany w sposób szczególny. Odwrotny ukośnik użyty po zwykłym znaku reprezentuje sam siebie i nic w tym przypadku nie maskuje.
 - "[ ]" dopasowuje dowolny pojedynczy znak z zestawu między nawiasami. W nawiasach możemy podać zakres znaków (np. [1-9] bądź listę [aStw123])
 - "[^ ]" dopasowuje dowolny znak spośród tych, które nie znajdują się w nawiasach
 
