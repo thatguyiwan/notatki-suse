@@ -523,7 +523,7 @@ Przykłady:
 
 # 5. Zarządanie użytkownikami i grupami
 
-UID w linuksie:
+" UID w linuksie:
 
 # 0 : root
 
@@ -535,4 +535,4 @@ GID w linuksie:
 # 0 : root
 
 - 1-99: system
-- 100-499: konta systemowe _ >= 1000: konta normalne
+- 100-499: konta systemowe _ >= 1000: konta normalne "
