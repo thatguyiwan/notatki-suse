@@ -552,3 +552,5 @@ Opcja -a wyświetla wszystkie instancje polecenia w systemie plików
       - grep -E 'error+' app.log              "error", "errorr", "errorrr"...
       - grep -E '(GET|POST) /api/' access.log grupuje metody GET/POST przed " /api/"
       - grep -E '[0-9]{4}-[0-9]{2}-[0-9]{2}'  daty.txt data w formacie RRRR-MM-DD
+
+    5. Zarządanie użytkownikami i grupami 
