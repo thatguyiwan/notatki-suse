@@ -508,7 +508,16 @@ Opcja -a wyświetla wszystkie instancje polecenia w systemie plików
    
    Ich celem jest stworzenie wzorców podawanych jako argumenty poleceń
    
+      Podstastawowe znaki specjalne:
 
+      - ". (kropka)" dopasowuje pojedynczy znak (działa analogicznie jak znak "?")
+
+      - "$" dopasowuje poprzedzający operator łańcuch do końca wiersza; w ogólności ów łańcuch może być wyrażeniem regularnym
+      - "^" dopasowuje poprzedzający operator łańcuch do początku wiersza
+      - "*" dopasowuje zero lub więcej wystąpień poprzedzającego operatora pojedynczego znaku.
+      - "\" backslash maskuje znak specjalny. Użycie "\" bezpośrednio po znaku specjalnym powoduje, że ten znak specjalny, reprezentuje tylko siebie i nie będzie interpretowany w sposób szczególny. Odwrotny ukośnik użyty po zwykłym znaku reprezentuje sam siebie i nic w tym przypadku nie maskuje.
+      - "[ ]" dopasowuje dowolny pojedynczy znak z zestawu między nawiasami. W nawiasach możemy podać zakres znaków (np. [1-9] bądź listę [aStw123])
+      - "[^ ]" dopasowuje dowolny znak spośród tych, które nie znajdują się w nawiasach
 
 
   4.2 Polecenia grep oraz grep
@@ -529,4 +538,17 @@ Opcja -a wyświetla wszystkie instancje polecenia w systemie plików
       - "-v" pokazuje wszytskie wierze plików bez poszukiwanego ciągu znaków
       - "-n" pokazuje numery wierszy w wejście
 
-        
+    Przykłady:
+
+      - grep 'error' app.log                  wiersze zawierające "error"
+      - grep '^ERROR' app.log                 wiersze zaczynające się od "ERROR"
+      - grep ';$' kod.c                       wiersze kończące się średnikiem
+      - grep '\.log$' lista.txt               dosłowne ".log" na końcu wiersza
+      - grep 'a[0-9]b' dane.txt               "a", jedna cyfra 0-9 i "b"
+      - grep '[^0-9]' dane.txt                wiersze zawierające znak inny niż cyfra      
+      - grep -E 'ERROR|WARN|FATAL' app.log    pasuje którekolwiek z trzech słów
+      - egrep 'ERROR|WARN|FATAL' app.log      to samo co grep -E (historyczny alias)
+      - grep -E 'colou?r' slowa.txt           "color" albo "colour" (? dotyczy "u")
+      - grep -E 'error+' app.log              "error", "errorr", "errorrr"...
+      - grep -E '(GET|POST) /api/' access.log grupuje metody GET/POST przed " /api/"
+      - grep -E '[0-9]{4}-[0-9]{2}-[0-9]{2}'  daty.txt data w formacie RRRR-MM-DD
