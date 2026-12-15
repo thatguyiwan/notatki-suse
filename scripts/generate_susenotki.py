@@ -15,6 +15,12 @@ PATH = re.compile(r"(?<![\w`])/(?:[\w.-]+(?:/[\w.-]+)*/?)?")
 DOTFILE = re.compile(r"(?<![\w`])\.[A-Za-z0-9_-]+")
 BULLET = re.compile(r"^(?:- |– )(.*)$")
 QUOTED_COMMAND = re.compile(r'^"[^"]+"\s')
+COMMAND_EXAMPLE = re.compile(
+    r"^(?P<bullet>(?:- |– )?)"
+    r"(?P<command>(?:grep|egrep)\s+(?:-[A-Za-z]+\s+)?"
+    r"(?:'[^']*'|\"[^\"]*\"|\S+)\s+\S+)"
+    r"[ \t]+(?P<description>\S.*)$"
+)
 NUMBERED_HEADING = re.compile(r"^(\d+(?:\.\d+)*\.?)\s+(.+?)\s*:?$")
 TITLE = "system plików"
 SECTION = "ważne katalogi w linuksie"
@@ -33,6 +39,44 @@ def heading_name(line: str) -> str:
 
 def clean_heading(line: str) -> str:
     return re.sub(r"^-+\s*|\s*-+$", "", line.strip()).strip()
+
+
+def inline_code(text: str) -> str:
+    longest_backtick_run = max(
+        (len(run) for run in re.findall(r"`+", text)),
+        default=0,
+    )
+    delimiter = "`" * (longest_backtick_run + 1)
+    padding = " " if text.startswith("`") or text.endswith("`") else ""
+    return f"{delimiter}{padding}{text}{padding}{delimiter}"
+
+
+def normalize_command_spacing(command: str) -> str:
+    normalized = []
+    quote = None
+    escaped = False
+
+    for character in command:
+        if escaped:
+            normalized.append(character)
+            escaped = False
+        elif character == "\\" and quote != "'":
+            normalized.append(character)
+            escaped = True
+        elif quote:
+            normalized.append(character)
+            if character == quote:
+                quote = None
+        elif character in {"'", '"'}:
+            quote = character
+            normalized.append(character)
+        elif character.isspace():
+            if normalized and normalized[-1] != " ":
+                normalized.append(" ")
+        else:
+            normalized.append(character)
+
+    return "".join(normalized).strip()
 
 
 def numbered_heading(line: str) -> tuple[int, str, str] | None:
@@ -64,6 +108,17 @@ def format_content(lines: list[str]) -> list[str]:
     for raw_line in lines:
         indentation = len(raw_line) - len(raw_line.lstrip())
         line = raw_line.strip()
+        command = COMMAND_EXAMPLE.match(line)
+        if command:
+            flush_paragraph()
+            flush_bullets()
+            blocks.append(
+                f"{command.group('bullet')}"
+                f"{inline_code(normalize_command_spacing(command.group('command')))} — "
+                f"{markdown_paths(command.group('description'))}"
+            )
+            continue
+
         bullet = BULLET.match(line)
         if bullets and indentation >= 4 and QUOTED_COMMAND.match(line):
             bullets.append(f"  - {markdown_paths(line)}")

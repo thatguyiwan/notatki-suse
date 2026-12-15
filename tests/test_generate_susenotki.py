@@ -128,6 +128,21 @@ Opis pliku.
             "  - \"ls -F\" pokazuje typy plików\n",
         )
 
+    def test_separates_grep_command_from_explanation_and_preserves_backslashes(self):
+        source = """\
+4.2 Przykłady grep:
+  - grep '\\.log$' lista.txt               wiersze kończące się dosłownie na .log
+  - grep -E '[0-9]{4}-[0-9]{2}-[0-9]{2}'  daty.txt data w formacie RRRR-MM-DD
+  - grep -E '(GET|POST) /api/'  access.log    grupuje metody GET/POST przed "/api/"
+"""
+        self.assertEqual(
+            generate_markdown(source),
+            "## 4.2 Przykłady grep\n\n"
+            "- `grep '\\.log$' lista.txt` — wiersze kończące się dosłownie na `.log`\n"
+            "- `grep -E '[0-9]{4}-[0-9]{2}-[0-9]{2}' daty.txt` — data w formacie RRRR-MM-DD\n"
+            "- `grep -E '(GET|POST) /api/' access.log` — grupuje metody GET/POST przed \"`/api/`\"\n",
+        )
+
     def test_formats_root_path_and_paragraph_spacing(self):
         source = "Katalog główny root / .\n\nDrugi akapit."
         self.assertEqual(
