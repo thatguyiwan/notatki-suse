@@ -481,12 +481,12 @@ Ich celem jest stworzenie wzorców podawanych jako argumenty poleceń
 Podstastawowe znaki specjalne:
 
 - ". (kropka)" dopasowuje pojedynczy znak (działa analogicznie jak znak "?")
-- "$" dopasowuje poprzedzający operator łańcuch do końca wiersza; w ogólności ów łańcuch może być wyrażeniem regularnym
-- "^" dopasowuje poprzedzający operator łańcuch do początku wiersza
-- "*" dopasowuje zero lub więcej wystąpień poprzedzającego operatora pojedynczego znaku.
-- ""\"" backslash maskuje znak specjalny. Użycie ""\"" bezpośrednio po znaku specjalnym powoduje, że ten znak specjalny, reprezentuje tylko siebie i nie będzie interpretowany w sposób szczególny. Odwrotny ukośnik użyty po zwykłym znaku reprezentuje sam siebie i nic w tym przypadku nie maskuje.
-- "[ ]" dopasowuje dowolny pojedynczy znak z zestawu między nawiasami. W nawiasach możemy podać zakres znaków (np. [1-9] bądź listę [aStw123])
-- "[^ ]" dopasowuje dowolny znak spośród tych, które nie znajdują się w nawiasach
+- "$" - dopasowuje poprzedzający operator łańcuch do końca wiersza; w ogólności ów łańcuch może być wyrażeniem regularnym
+- "^" - dopasowuje poprzedzający operator łańcuch do początku wiersza
+- "*" - dopasowuje zero lub więcej wystąpień poprzedzającego operatora pojedynczego znaku.
+- ""\"" - backslash maskuje znak specjalny. Użycie ""\"" bezpośrednio po znaku specjalnym powoduje, że ten znak specjalny, reprezentuje tylko siebie i nie będzie interpretowany w sposób szczególny. Odwrotny ukośnik użyty po zwykłym znaku reprezentuje sam siebie i nic w tym przypadku nie maskuje.
+- "[ ]" - dopasowuje dowolny pojedynczy znak z zestawu między nawiasami. W nawiasach możemy podać zakres znaków (np. [1-9] bądź listę [aStw123])
+- "[^ ]" - dopasowuje dowolny znak spośród tych, które nie znajdują się w nawiasach
 
 ## 4.2 Polecenia grep oraz grep
 
@@ -522,3 +522,17 @@ Przykłady:
 - <code>grep -E '[0-9]{4}-[0-9]{2}-[0-9]{2}' daty.txt</code> — data w formacie RRRR-MM-DD
 
 # 5. Zarządanie użytkownikami i grupami
+
+UID w linuksie:
+
+# 0 : root
+
+- 1-99: system
+- 100-499: konta systemowe _ >= 1000: konta normalne
+
+GID w linuksie:
+
+# 0 : root
+
+- 1-99: system
+- 100-499: konta systemowe _ >= 1000: konta normalne
