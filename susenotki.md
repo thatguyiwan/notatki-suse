@@ -293,6 +293,8 @@ Zmienne służą do określania konfiguracji powłoki i są one dostępne dla ws
 
 ### 2.2.1 Przydatne zmienne
 
+Polecenie env wypisuje zmienne
+
 - HISTFILE - określa nazwę pliku historii
 - HISTSIZE - rozmiar historii
 - EDITOR - domyślny edytor
@@ -401,4 +403,24 @@ Zamiast powtarzać polecenia różniące się małym fragmentem można wykonać 
 
 Przykładowo;
 
-Chcąc utworzyć cztery katalogi a, b,c i d można użyćpolecenia mkdir a; mkdir b; mkdir c; mkdir d Zauważmy że fragment tej listy powtarza się
+Chcąc utworzyć cztery katalogi a, b,c i d można użyćpolecenia mkdir a; mkdir b; mkdir c; mkdir d Zauważmy że fragment tej listy powtarza się, możemy zastosować mkdir {a,b,c,d}
+
+# 3. Wyszukiwanie plików
+
+Polecenie find
+
+- "find ścieżka kryterium akcja"
+- ścieżka definiuje część systemu plików do przszukania, jeśli nic nie jest podane bieżący katalog i jego podkatalogi są przyjmowane
+- kryterium definiuje cechy które mają mieć wyszukiwane plików
+- akcja określa przeznaczenie polecenia, np --print,albo --exec który wywołuje inne polecenia
+
+Opcje polecenia find:
+
+- -ctime [+`/-`]dni szuka plików, których modyfikacja nastąpiła nie później (nie wcześniej) niż podaną liczbę dni temu.
+- -gid numer wyszukiwane są pliki, których właścicielem jest grupa o podanym identyfikatorze GID (Group ID).
+- -group nazwa wyszukiwane są pliki, których właścicielem jest grupa o podanej nazwie.
+- -name wzorzec wyszukiwane są pliki, których nazwa jest zgodna z podanym w poleceniu wzorcem. Jeżeli wzorzec zawiera znaki globalne (*,? ) - musi być zawarty w cudzysłowie. Jeżeli nie będzie w cudzysłowie – zostanie przekazany do interpretacji powłoce, a nie w ramach polecenia find.
+- -size[+`/-`] rozmiar wyszukuje pliki większe lub mniejsze od podanej argumentem rozmiar wielkości. Argumentem jest liczba będąca wielokrotnością bloku 512 bajtów. Przyrostek „c” pozwala na podawanie ilości bajtów (np. -size -260c → pliki mniejsze od 260 bajtów), a przyrostek „k” - kilobajtów (przykład -size +600k → pliki większe od 600 kilobajtów).
+- -type typ_pliku wyszukuje pliki o podanym typie.Możliwe wartości argumentu typ_pliku, to: d → katalog; f → plik; l → dowiązanie symboliczne
+- -uid nume rPolecenie which wyszukuje pliki należące do użytkownika o identyfikatorze UID.
+- -user nazwa wyszukuje pliki należące do określonego użytkownika.
