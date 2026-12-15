@@ -508,15 +508,15 @@ Opcje grep:
 
 Przykłady:
 
-- grep 'error' app.log wiersze zawierające "error"
-- grep '^ERROR' app.log wiersze zaczynające się od "ERROR"
-- grep ';$' kod.c wiersze kończące się średnikiem
-- grep '\`.log`$' lista.txt dosłowne "`.log`" na końcu wiersza
-- grep 'a[0-9]b' dane.txt "a", jedna cyfra 0-9 i "b"
-- grep '[^0-9]' dane.txt wiersze zawierające znak inny niż cyfra
-- grep -E 'ERROR|WARN|FATAL' app.log pasuje którekolwiek z trzech słów
-- egrep 'ERROR|WARN|FATAL' app.log to samo co grep -E (historyczny alias)
-- grep -E 'colou?r' slowa.txt "color" albo "colour" (? dotyczy "u")
-- grep -E 'error+' app.log "error", "errorr", "errorrr"...
-- grep -E '(GET|POST) `/api/`' access.log grupuje metody GET/POST przed " `/api/`"
-- grep -E '[0-9]{4}-[0-9]{2}-[0-9]{2}' daty.txt data w formacie RRRR-MM-DD
+- `grep 'error' app.log` — wiersze zawierające "error"
+- `grep '^ERROR' app.log` — wiersze zaczynające się od "ERROR"
+- `grep ';$' kod.c` — wiersze kończące się średnikiem
+- `grep '\.log$' lista.txt` — dosłowne "`.log`" na końcu wiersza
+- `grep 'a[0-9]b' dane.txt` — "a", jedna cyfra 0-9 i "b"
+- `grep '[^0-9]' dane.txt` — wiersze zawierające znak inny niż cyfra
+- `grep -E 'ERROR|WARN|FATAL' app.log` — pasuje którekolwiek z trzech słów
+- `egrep 'ERROR|WARN|FATAL' app.log` — to samo co grep -E (historyczny alias)
+- `grep -E 'colou?r' slowa.txt` — "color" albo "colour" (? dotyczy "u")
+- `grep -E 'error+' app.log` — "error", "errorr", "errorrr"...
+- `grep -E '(GET|POST) /api/' access.log` — grupuje metody GET/POST przed " `/api/`"
+- `grep -E '[0-9]{4}-[0-9]{2}-[0-9]{2}' daty.txt` — data w formacie RRRR-MM-DD
