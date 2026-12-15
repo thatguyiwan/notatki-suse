@@ -313,7 +313,7 @@ Uwaga: utworzone z lini poleceń aliasy stają się nieaktualne po wylogowaniu, 
 
 ## 2.3 Symoble wieloznaczne
 
-- "*" zastępuje dowolny znak lub ich ciąg
+- * zastępuje dowolny znak lub ich ciąg
 - ? zastępuje dowolny znak
 - [...], które zastępuje dowolny znak występujący pomiędzy nawisami
 - [0-9] każdy znak od 0 do 9
@@ -326,3 +326,31 @@ Uwaga: utworzone z lini poleceń aliasy stają się nieaktualne po wylogowaniu, 
 Uruchamianie programów w tle
 
 - "program &" -"jobs" programy uruchomione w tle
+
+## 2.5 Strumienie
+
+Każdy program standardowo komunikuje się z trzema strumieniami:
+
+- wejściowym oznaczany numerem 0
+- wyjściowym oznaczany numerem 1
+- błędów oznaczany numerem 2
+
+Widoczne są jako pliki w `/dev/fd` pod tymi numerami lub jako urządzenia `/dev/stdin`, `/dev/stdout` i `/dev/stderr.`
+
+Przekierowanie wejścia: program < plik
+
+- Program odczyta dane z pliku
+
+Przekierowanie wyjścia: program > plik
+
+- Program utworzy plik i zapisze do niego swoje wyjście, jeśli plik już istnaił to zostaje nadpisany
+
+program >. plik
+
+- to samo co wcześniej ale dopisuje zamiast nadpisywać
+
+program &> plik
+
+- dołącza strumień błędów do wyjścia
+
+## 2.6 Potoki
