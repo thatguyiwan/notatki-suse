@@ -138,9 +138,9 @@ Opis pliku.
         self.assertEqual(
             generate_markdown(source),
             "## 4.2 Przykłady grep\n\n"
-            "- `grep '\\.log$' lista.txt` — wiersze kończące się dosłownie na `.log`\n"
-            "- `grep -E '[0-9]{4}-[0-9]{2}-[0-9]{2}' daty.txt` — data w formacie RRRR-MM-DD\n"
-            "- `grep -E '(GET|POST) /api/' access.log` — grupuje metody GET/POST przed \"`/api/`\"\n",
+            "- <code>grep '\\.log$' lista.txt</code> — wiersze kończące się dosłownie na `.log`\n"
+            "- <code>grep -E '[0-9]{4}-[0-9]{2}-[0-9]{2}' daty.txt</code> — data w formacie RRRR-MM-DD\n"
+            "- <code>grep -E '(GET|POST) /api/' access.log</code> — grupuje metody GET/POST przed \"`/api/`\"\n",
         )
 
     def test_formats_root_path_and_paragraph_spacing(self):
