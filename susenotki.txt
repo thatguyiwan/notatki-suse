@@ -611,4 +611,13 @@ Opcja -a wyświetla wszystkie instancje polecenia w systemie plików
      - Grace limit : -1
      - Czas wygaśniecia, blokada : 
 
+    5.3.3 /etc/group
 
+    video:x;33:geeko,tux
+
+    - nazwa grupy: video
+    - hasło grupy: x
+    - id grupy: 33
+    - lista użytkowników: geeko, tux  
+
+    5.
