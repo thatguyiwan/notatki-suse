@@ -582,3 +582,14 @@ geeko:$2$05$QJMXzcv0m.`.Bsg21RLtPGpU1Ba`:13181:0:99999:7:-1::
 - Ostrzeżenie: 7
 - Grace limit: -1
 - Czas wygaśniecia, blokada:
+
+### 5.3.3 /etc/group
+
+video:x;33:geeko,tux
+
+- nazwa grupy: video
+- hasło grupy: x
+- id grupy: 33
+- lista użytkowników: geeko, tux
+
+5.
